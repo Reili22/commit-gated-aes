@@ -1,0 +1,28 @@
+# Interface-timing NI of the delayed-output baseline (DLY-WC) under
+# fixed-priority, work-conserving TDM, and strict TDM arbitration.
+[tasks]
+p_dlywc_nt2_arb1
+p_dlywc_nt2_arb2
+p_dlywc_nt2_arb3
+
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal aes_sbox.v aes_round.v aes_mt_engine.v ni_miter.sv
+p_dlywc_nt2_arb1: chparam -set ARCH 1 -set ARB 1 ni_miter
+p_dlywc_nt2_arb2: chparam -set ARCH 1 -set ARB 2 ni_miter
+p_dlywc_nt2_arb3: chparam -set ARCH 1 -set ARB 3 ni_miter
+prep -top ni_miter
+memory_map
+flatten
+opt_clean
+
+[files]
+../../rtl/aes_sbox.v
+../../rtl/aes_round.v
+../../rtl/aes_mt_engine.v
+../ni/ni_miter.sv
