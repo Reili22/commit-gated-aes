@@ -61,7 +61,7 @@ module aes_mt_engine #(
   localparam DLY = (ARCH == 1) || (ARCH == 4);          // deadline timers
 
 
-  // ---------------------------------------------------------------- tenants
+  // Tenants
   reg [3:0]   nr_t   [0:NT-1];
   reg [127:0] rk0_t  [0:NT-1];
   reg [NT-1:0] tbusy;              // block granted, not yet retired
@@ -72,14 +72,14 @@ module aes_mt_engine #(
   reg [NT-1:0] kpend;
   reg [5:0]   ktimer [0:NT-1];
 
-  // ------------------------------------------------------ round-key storage
+  // Round-key storage
   // Word i of tenant t lives in bank (i mod 4) at address t*16 + i/4.
   reg [31:0] rkb0 [0:NT*16-1];
   reg [31:0] rkb1 [0:NT*16-1];
   reg [31:0] rkb2 [0:NT*16-1];
   reg [31:0] rkb3 [0:NT*16-1];
 
-  // ------------------------------------------------------------ round core
+  // Round core
   reg          core_busy;
   reg [TW-1:0] core_t;
   reg [3:0]    j, cnr;
@@ -168,7 +168,7 @@ module aes_mt_engine #(
     end
   endgenerate
 
-  // ----------------------------------------------------------- key expander
+  // Key expander
   reg          exp_busy;
   reg [TW-1:0] exp_t;
   reg [5:0]    ei;
@@ -251,7 +251,7 @@ module aes_mt_engine #(
     mode_nr = (m == 2'd0) ? 4'd10 : (m == 2'd1) ? 4'd12 : 4'd14;
   endfunction
 
-  // ------------------------------------------------------------ sequential
+  // Sequential logic
   always @(posedge clk) begin : s_main
     integer t;
     if (rst) begin

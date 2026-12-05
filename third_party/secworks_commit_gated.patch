@@ -11,10 +11,7 @@ diff -u --strip-trailing-cr secworks_aes/aes_decipher_block.v secworks_aes_cg/ae
    localparam NO_UPDATE    = 3'h0;
    localparam INIT_UPDATE  = 3'h1;
    localparam SBOX_UPDATE  = 3'h2;
-@@ -240,6 +242,7 @@
-   //----------------------------------------------------------------
-   // Concurrent connectivity for ports etc.
-   //----------------------------------------------------------------
+@@ -243,3 +245,4 @@
 +  assign cg_num_rounds = (keylen == AES_256_BIT_KEY) ? AES256_ROUNDS : AES128_ROUNDS;
    assign round     = round_ctr_reg;
    assign new_block = {block_w0_reg, block_w1_reg, block_w2_reg, block_w3_reg};
